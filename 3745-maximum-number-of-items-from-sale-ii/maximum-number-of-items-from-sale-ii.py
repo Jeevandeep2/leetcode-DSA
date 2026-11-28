@@ -1,19 +1,25 @@
 class Solution:
     def maximumSaleItems(self, items: List[List[int]], budget: int) -> int:
-        factors, prices = zip(*items)
-        have = [0] * (len(items) + 1)  # have[f]: items with factor f
-        for factor in factors:
-            have[factor] += 1
-        deals = cache(lambda factor: sum(have[factor::factor]) - 1)  # counted when an item is reached
-
-        cheapest = min(prices)
-        heap = [(price, factor) for factor, price in items if price < 2 * cheapest]
-        heapify(heap)
-        copies = 0
-        while heap and heap[0][0] <= budget:  # the cheapest deal left is affordable
-            price, factor = heappop(heap)
-            pairs = min(deals(factor), budget // price)
-            copies += 2 * pairs
-            budget -= pairs * price
-        return copies + budget // cheapest
-        
+        n = len(items)
+        m = min(p for _, p in items)
+        lim = 2 * m
+        cnt = [0] * (n + 1)
+        for f, _ in items:
+            cnt[f] += 1
+        mult = [0] * (n + 1)
+        for x in range(1, n + 1):
+            if cnt[x]:
+                mult[x] = sum(cnt[x::x]) - 1
+        keys = sorted(p << 17 | mult[f] for f, p in items if p < lim and mult[f])
+        spent = k = 0
+        for key in keys:
+            p = key >> 17
+            d = key & 131071
+            t = (budget - spent) // p
+            if t > d:
+                t = d
+            spent += t * p
+            k += t
+            if t < d:
+                break
+        return 2 * k + (budget - spent) // m
