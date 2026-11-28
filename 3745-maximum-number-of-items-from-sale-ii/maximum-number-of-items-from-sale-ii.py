@@ -16,3 +16,4 @@ class Solution:
             copies += 2 * pairs
             budget -= pairs * price
         return copies + budget // cheapest
+        
