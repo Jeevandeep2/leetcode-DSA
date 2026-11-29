@@ -1,56 +1,25 @@
-# Union-find template
-class UnionFind:
-    def __init__(self, n: int):
-        self.parent = list(range(n))
-        self.size = [1] * n
-        self.n = n
-        # Current number of connected components
-        self.setCount = n
-
-    def findset(self, x: int) -> int:
-        if self.parent[x] == x:
-            return x
-        self.parent[x] = self.findset(self.parent[x])
-        return self.parent[x]
-
-    def unite(self, x: int, y: int) -> bool:
-        x, y = self.findset(x), self.findset(y)
-        if x == y:
-            return False
-        if self.size[x] < self.size[y]:
-            x, y = y, x
-        self.parent[y] = x
-        self.size[x] += self.size[y]
-        self.setCount -= 1
-        return True
-
-    def connected(self, x: int, y: int) -> bool:
-        x, y = self.findset(x), self.findset(y)
-        return x == y
-
-
 class Solution:
-    def friendRequests(
-        self, n: int, restrictions: List[List[int]], requests: List[List[int]]
-    ) -> List[bool]:
-        uf = UnionFind(n)
-        ans = list()
+    def friendRequests(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]:
+        parent = list(range(n))
 
-        for req in requests:
-            x, y = uf.findset(req[0]), uf.findset(req[1])
-            if x != y:
-                check = True
-                for res in restrictions:
-                    u, v = uf.findset(res[0]), uf.findset(res[1])
-                    if (x == u and y == v) or (x == v and y == u):
-                        check = False
-                        break
-                if check:
-                    ans.append(True)
-                    uf.unite(x, y)
-                else:
-                    ans.append(False)
-            else:
-                ans.append(True)
+        def find(i):
+            while parent[i] != i:
+                parent[i] = i = parent[parent[i]]
+            return i
 
-        return ans
+        friends = [1 << i for i in range(n)]  # friends[b]: the group of leader b, bit i is person i
+        banned = [0] * n  # banned[b]: everyone that group cannot take in
+        for x, y in restrictions:
+            banned[x] |= 1 << y
+            banned[y] |= 1 << x
+
+        result = []
+        for u, v in requests:
+            u, v = find(u), find(v)
+            ok = not friends[u] & banned[v]  # nobody in one group is banned for the other
+            if ok:
+                parent[v] = u  # the two groups join
+                friends[u] |= friends[v]
+                banned[u] |= banned[v]
+            result.append(ok)
+        return result
