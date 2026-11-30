@@ -1,18 +1,13 @@
-class Cashier:
-
+class Cashier(object):
     def __init__(self, n, discount, products, prices):
         self.n = n
         self.discount = discount
         self.count = 0
-        self.price = [0] * 201
-        for i in range(len(products)):
-            self.price[products[i]] = prices[i]
+        self.price_map = dict(zip(products, prices))
 
     def getBill(self, product, amount):
         self.count += 1
-        total = 0
-        for i in range(len(product)):
-            total += self.price[product[i]] * amount[i]
+        total = sum(self.price_map[p] * a for p, a in zip(product, amount))
         if self.count % self.n == 0:
-            return total * (100 - self.discount) / 100
+            total *= (100.0 - self.discount) / 100.0
         return float(total)
