@@ -1,29 +1,18 @@
-import numpy as np
-
 class Cashier:
 
-    def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
-        self.period = n
-        self.discount_multiplier = (100.0 - discount) / 100.0
-        self.customer_count = 0
+    def __init__(self, n, discount, products, prices):
+        self.n = n
+        self.discount = discount
+        self.count = 0
+        self.price = [0] * 201
+        for i in range(len(products)):
+            self.price[products[i]] = prices[i]
 
-        # Dense catalog price vector p in R^201 indexed directly by product ID (1..200)
-        self.price_vector = np.zeros(201, dtype=np.float64)
-        self.price_vector[np.asarray(products, dtype=np.int32)] = prices        
-
-    def getBill(self, product: list[int], amount: list[int]) -> float:
-        self.customer_count += 1
-
-        # Sparse-gather active prices p_S and compute inner product <p, q_t> = p_S^T @ a
-        active_prices = self.price_vector[np.asarray(product, dtype=np.int32)]
-        quantities = np.asarray(amount, dtype=np.float64)
-        subtotal = float(active_prices @ quantities)
-
-        if self.customer_count % self.period == 0:
-            return subtotal * self.discount_multiplier
-        return subtotal        
-
-
-# Your Cashier object will be instantiated and called as such:
-# obj = Cashier(n, discount, products, prices)
-# param_1 = obj.getBill(product,amount)
+    def getBill(self, product, amount):
+        self.count += 1
+        total = 0
+        for i in range(len(product)):
+            total += self.price[product[i]] * amount[i]
+        if self.count % self.n == 0:
+            return total * (100 - self.discount) / 100
+        return float(total)
