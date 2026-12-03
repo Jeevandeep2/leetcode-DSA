@@ -1,24 +1,54 @@
 class Solution:
-    def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
-        def toposort(before):  # before[v]: everything that must come before v
-            after = [[] for _ in before]  # after[u]: everything that waits for u
-            for v, earlier in enumerate(before):
-                for u in earlier:
-                    after[u].append(v)
-            need = list(map(len, before))  # need[v]: how many v still waits for
-            ready = [v for v, count in enumerate(need) if not count]
-            for u in ready:  # the list grows while we walk it
-                for v in after[u]:
-                    need[v] -= 1
-                    if not need[v]:
-                        ready.append(v)
-            return ready if len(ready) == len(before) else []  # a cycle leaves somebody waiting
+    def _topoSort(self, graph: List[List[int]], inDegree: List[int]) -> List[int]:
+        count = len(graph)
+        q = deque(i for i in range(count) if inDegree[i] == 0)
+        order: List[int] = []
 
-        group = [g if g >= 0 else m + i for i, g in enumerate(group)]  # an item without a group is its own group
-        before_groups = [[] for _ in range(m + n)]  # the groups that must come before each group
-        for i, g in enumerate(group):
-            before_groups[g] += [group[j] for j in beforeItems[i] if group[j] != g]
+        while q:
+            curr = q.popleft()
+            order.append(curr)
+            for neighbor in graph[curr]:
+                inDegree[neighbor] -= 1
+                if inDegree[neighbor] == 0:
+                    q.append(neighbor)
 
-        items, groups = toposort(beforeItems), toposort(before_groups)
-        rank = {g: r for r, g in enumerate(groups)}
-        return sorted(items, key=lambda i: rank[group[i]]) if items and groups else []
+        return order if len(order) == count else []
+
+    def sortItems(self, n: int, m: int, group: List[int], beforeItems: List[List[int]]) -> List[int]:
+        groupCount = m
+        for i in range(n):
+            if group[i] == -1:
+                group[i] = groupCount
+                groupCount += 1
+
+        itemGraph: List[List[int]] = [[] for _ in range(n)]
+        groupGraph: List[List[int]] = [[] for _ in range(groupCount)]
+        itemInDegree = [0] * n
+        groupInDegree = [0] * groupCount
+
+        for i in range(n):
+            toGroup = group[i]
+            for prev in beforeItems[i]:
+                itemGraph[prev].append(i)
+                itemInDegree[i] += 1
+
+                fromGroup = group[prev]
+                if fromGroup != toGroup:
+                    groupGraph[fromGroup].append(toGroup)
+                    groupInDegree[toGroup] += 1
+
+        groupOrder = self._topoSort(groupGraph, groupInDegree)
+        itemOrder = self._topoSort(itemGraph, itemInDegree)
+
+        if not groupOrder or not itemOrder:
+            return []
+
+        groupedItems: List[List[int]] = [[] for _ in range(groupCount)]
+        for item in itemOrder:
+            groupedItems[group[item]].append(item)
+
+        ans: List[int] = []
+        for g in groupOrder:
+            ans.extend(groupedItems[g])
+
+        return ans
