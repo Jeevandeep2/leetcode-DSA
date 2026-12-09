@@ -8,6 +8,7 @@
 | [1202-smallest-string-with-swaps](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/1202-smallest-string-with-swaps) |
 | [1357-apply-discount-every-n-orders](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/1357-apply-discount-every-n-orders) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
+| [2301-match-substring-after-replacement](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2301-match-substring-after-replacement) |
 | [2747-count-zero-request-servers](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2747-count-zero-request-servers) |
 | [2897-apply-operations-on-array-to-maximize-sum-of-squares](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2897-apply-operations-on-array-to-maximize-sum-of-squares) |
 | [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2913-subarrays-distinct-element-sum-of-squares-i) |
@@ -36,6 +37,7 @@
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [2086-minimum-number-of-food-buckets-to-feed-the-hamsters](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) |
 | [2243-calculate-digit-sum-of-a-string](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2243-calculate-digit-sum-of-a-string) |
+| [2301-match-substring-after-replacement](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2301-match-substring-after-replacement) |
 | [2409-count-days-spent-together](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2409-count-days-spent-together) |
 | [2472-maximum-number-of-non-overlapping-palindrome-substrings](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2472-maximum-number-of-non-overlapping-palindrome-substrings) |
 | [2911-minimum-changes-to-make-k-semi-palindromes](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2911-minimum-changes-to-make-k-semi-palindromes) |
@@ -176,6 +178,7 @@
 | [2097-valid-arrangement-of-pairs](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2097-valid-arrangement-of-pairs) |
 | [2256-minimum-average-difference](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2256-minimum-average-difference) |
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
+| [2301-match-substring-after-replacement](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2301-match-substring-after-replacement) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2333-minimum-sum-of-squared-difference) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [2747-count-zero-request-servers](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2747-count-zero-request-servers) |
@@ -435,4 +438,8 @@
 |  |
 | ------- |
 | [2097-valid-arrangement-of-pairs](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2097-valid-arrangement-of-pairs) |
+## String Matching
+|  |
+| ------- |
+| [2301-match-substring-after-replacement](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2301-match-substring-after-replacement) |
 <!---LeetCode Topics End-->
