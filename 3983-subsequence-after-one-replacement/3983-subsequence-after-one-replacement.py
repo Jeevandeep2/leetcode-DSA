@@ -1,21 +1,14 @@
 class Solution:
     def canMakeSubsequence(self, s: str, t: str) -> bool:
-        m = len(t)
-        if len(s) > m:
-            return False
-
-        a = -1
-        b = -1
-
-        for ch in s:
-            nb = t.find(ch, b + 1)
-            b = min(a + 1, m if nb == -1 else nb)
-
-            na = t.find(ch, a + 1)
-            a = m if na == -1 else na
-
-            if b >= m:
-                return False
-
-        return True
-        
+        m, n = len(s), len(t)
+        i0 = i1 = j = 0
+        while i1 < m and j < n:
+            c = t[j]
+            if s[i1] == c:
+                i1 += 1
+            # spend the replacement on s[i0]
+            i1 = max(i1, i0 + 1)
+            if s[i0] == c:
+                i0 += 1
+            j += 1
+        return i1 == m
