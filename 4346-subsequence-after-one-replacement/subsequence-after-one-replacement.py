@@ -1,21 +1,21 @@
 class Solution:
     def canMakeSubsequence(self, s: str, t: str) -> bool:
-        m = len(t)
-        if len(s) > m:
-            return False
+        n, m = len(s), len(t)
+        pre = [m + 1] * (n + 1)
+        suf = [-1] * (n + 1)
 
-        a = -1
-        b = -1
+        pre[0] = 0
+        k = 0
+        for j in range(m):
+            if k < n and t[j] == s[k]:
+                k += 1
+                pre[k] = j + 1
 
-        for ch in s:
-            nb = t.find(ch, b + 1)
-            b = min(a + 1, m if nb == -1 else nb)
+        suf[n] = m
+        k = n
+        for j in range(m - 1, -1, -1):
+            if k > 0 and t[j] == s[k - 1]:
+                k -= 1
+                suf[k] = j
 
-            na = t.find(ch, a + 1)
-            a = m if na == -1 else na
-
-            if b >= m:
-                return False
-
-        return True
-        
+        return any(pre[p] < suf[p + 1] for p in range(n))
