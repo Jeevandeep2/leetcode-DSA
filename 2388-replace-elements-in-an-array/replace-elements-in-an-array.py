@@ -1,6 +1,9 @@
 class Solution:
-    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
-        final = {}
-        for old, new in reversed(operations):
-            final[old] = final.get(new, new)
-        return [final.get(old, old) for old in nums]
+    def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:
+        d={}
+        for index,ele in enumerate(nums):
+            d[ele]=index
+        for old,new in operations:
+            nums[d[old]] = new
+            d[new]=d[old]
+        return nums
