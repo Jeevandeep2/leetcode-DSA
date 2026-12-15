@@ -1,22 +1,16 @@
 class Solution:
-    def findFarmland(self, land):
+    def findFarmland(self, land: List[List[int]]) -> List[List[int]]:
         m, n = len(land), len(land[0])
-        ans = []
-
-        for r in range(m):
-            for c in range(n):
-                if land[r][c] == 1:
-                    if (r == 0 or land[r-1][c] == 0) and \
-                       (c == 0 or land[r][c-1] == 0):
-
-                        bottom, right = r, c
-
-                        while bottom+1 < m and land[bottom+1][c] == 1:
-                            bottom += 1
-
-                        while right+1 < n and land[r][right+1] == 1:
-                            right += 1
-
-                        ans.append([r, c, bottom, right])
-
-        return ans
+        res = []
+        for i in range(m):
+            row = land[i]
+            up = land[i - 1] if i else None
+            for j in range(n):
+                if row[j] and (j == 0 or not row[j - 1]) and (i == 0 or not up[j]):
+                    r, c = i, j
+                    while c + 1 < n and row[c + 1]:
+                        c += 1
+                    while r + 1 < m and land[r + 1][j]:
+                        r += 1
+                    res.append([i, j, r, c])
+        return res
