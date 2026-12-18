@@ -1,32 +1,21 @@
 class Solution:
-    def minimumCost(self, nums: List[int], cost: List[int], k: int) -> int:
-        n = len(nums)
-        P = [0] * (n + 1)
-        C = [0] * (n + 1)
-        for i in range(n):
-            P[i + 1] = P[i] + nums[i]
-            C[i + 1] = C[i] + cost[i]
-        dp = [0] * (n + 1)
-        M = [0] * (n + 1)
-        B = [0] * (n + 1)
-        q = [0] * (n + 1)
-        head, tail = 0, 0
-        q[tail] = 0
-        tail += 1
-        for r in range(1, n + 1):
-            x = P[r]
-            while tail - head >= 2 and M[q[head + 1]] * x + B[q[head + 1]] <= M[q[head]] * x + B[q[head]]:
-                head += 1
-            best = M[q[head]] * x + B[q[head]]
-            dp[r] = x * C[r] + k * C[n] + best
-            M[r] = -C[r]
-            B[r] = dp[r] - k * C[r]
-            while tail - head >= 2:
-                l1, l2 = q[tail - 2], q[tail - 1]
-                if (B[r] - B[l1]) * (M[l1] - M[l2]) <= (B[l2] - B[l1]) * (M[l1] - M[r]):
-                    tail -= 1
-                else:
-                    break
-            q[tail] = r
-            tail += 1
-        return dp[n]
+    def minimumCost(self, A: List[int], C: List[int], K: int) -> int:
+        PA = list(accumulate(A, initial=0))
+        PC = list(accumulate(C, initial=0))
+        N = len(A)
+
+        @cache
+        def dp(i):
+            if i == N:
+                return 0
+
+            ans = inf
+            for j in range(i, N):
+                cand = PA[j + 1] * (PC[j + 1] - PC[i])
+                cand += K * (PC[-1] - PC[i])
+                cand += dp(j + 1)
+                ans = min(ans, cand)
+
+            return ans
+
+        return dp(0)
