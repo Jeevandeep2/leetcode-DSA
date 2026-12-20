@@ -1,10 +1,19 @@
 class Solution:
-    def subArrayRanges(self, nums: list[int]) -> int:
-        ans = 0
-        for l, first in enumerate(nums):
-            lo = hi = first
-            for r in range(l + 1, len(nums)):
-                lo = min(lo, nums[r])
-                hi = max(hi, nums[r])
-                ans += hi - lo
-        return ans
+    def subArrayRanges(self, nums: List[int]) -> int:
+        n = len(nums)
+
+        def total(is_max: bool) -> int:
+            ans = 0
+            st = []
+            for r in range(n + 1):
+                while st and (r == n or
+                              (nums[st[-1]] < nums[r] if is_max
+                               else nums[st[-1]] > nums[r])):
+                    i = st.pop()
+                    left = st[-1] if st else -1
+                    ans += nums[i] * (i - left) * (r - i)
+                if r < n:
+                    st.append(r)
+            return ans
+
+        return total(True) - total(False)
