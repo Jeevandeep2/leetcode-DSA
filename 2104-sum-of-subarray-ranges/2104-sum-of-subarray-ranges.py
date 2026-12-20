@@ -15,5 +15,5 @@ class Solution:
                 if r < n:
                     st.append(r)
             return ans
-
+            
         return total(True) - total(False)
