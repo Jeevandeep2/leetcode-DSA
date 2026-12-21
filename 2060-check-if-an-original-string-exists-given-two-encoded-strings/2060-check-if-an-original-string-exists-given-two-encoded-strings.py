@@ -1,58 +1,22 @@
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
-        m, n = len(s1), len(s2)
+        n1, n2 = len(s1), len(s2)
+
+        def numbers(s, i):  # every way to read a number from i
+            return [(k, int(s[i:k])) for k in range(i + 1, min(i + 3, len(s)) + 1) if s[i:k].isdigit()]
 
         @cache
-        def dfs(i: int, j: int, which: int, rest: int) -> bool:
-            if which == 0:
-                if j == n:
-                    return i == m and rest == 0
-                elif s2[j].isalpha():
-                    if rest == 0 and i != m and s1[i].isalpha():
-                        return (
-                            dfs(i + 1, j + 1, 0, 0) if s1[i] == s2[j] else False
-                        )
-                    else:
-                        return (
-                            dfs(i, j + 1, 0, rest - 1)
-                            if rest >= 1
-                            else dfs(i, j + 1, 1, 1)
-                        )
-                else:
-                    x, k = 0, j
-                    while k < n and s2[k].isdigit():
-                        x = x * 10 + int(s2[k])
-                        if (rest >= x and dfs(i, k + 1, 0, rest - x)) or (
-                            rest < x and dfs(i, k + 1, 1, x - rest)
-                        ):
-                            return True
-                        k += 1
-                    return False
-            else:
-                if i == m:
-                    return j == n and rest == 0
-                elif s1[i].isalpha():
-                    if rest == 0 and j != n and s2[j].isalpha():
-                        return (
-                            dfs(i + 1, j + 1, 0, 0) if s1[i] == s2[j] else False
-                        )
-                    else:
-                        return (
-                            dfs(i + 1, j, 1, rest - 1)
-                            if rest >= 1
-                            else dfs(i + 1, j, 0, 1)
-                        )
-                else:
-                    x, k = 0, i
-                    while k < m and s1[k].isdigit():
-                        x = x * 10 + int(s1[k])
-                        if (rest >= x and dfs(k + 1, j, 1, rest - x)) or (
-                            rest < x and dfs(k + 1, j, 0, x - rest)
-                        ):
-                            return True
-                        k += 1
-                    return False
+        def solve(i, j, d):  # d > 0: s1 is ahead by d unknown letters, d < 0: s2 is
+            if i == n1 and j == n2:
+                return d == 0
+            if i < n1 and s1[i].isdigit():
+                return any(solve(k, j, d + v) for k, v in numbers(s1, i))
+            if j < n2 and s2[j].isdigit():
+                return any(solve(i, k, d - v) for k, v in numbers(s2, j))
+            if d < 0:
+                return i < n1 and solve(i + 1, j, d + 1)  # a letter of s1 fills an unknown of s2
+            if d > 0:
+                return j < n2 and solve(i, j + 1, d - 1)
+            return i < n1 and j < n2 and s1[i] == s2[j] and solve(i + 1, j + 1, 0)  # two known letters meet
 
-        ans = dfs(0, 0, 0, 0)
-        dfs.cache_clear()
-        return ans
+        return solve(0, 0, 0)
