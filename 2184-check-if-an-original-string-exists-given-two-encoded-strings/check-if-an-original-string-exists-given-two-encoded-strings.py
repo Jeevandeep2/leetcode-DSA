@@ -1,58 +1,52 @@
+from functools import lru_cache
+
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
-        m, n = len(s1), len(s2)
+        n, m = len(s1), len(s2)
 
-        @cache
-        def dfs(i: int, j: int, which: int, rest: int) -> bool:
-            if which == 0:
-                if j == n:
-                    return i == m and rest == 0
-                elif s2[j].isalpha():
-                    if rest == 0 and i != m and s1[i].isalpha():
-                        return (
-                            dfs(i + 1, j + 1, 0, 0) if s1[i] == s2[j] else False
-                        )
-                    else:
-                        return (
-                            dfs(i, j + 1, 0, rest - 1)
-                            if rest >= 1
-                            else dfs(i, j + 1, 1, 1)
-                        )
-                else:
-                    x, k = 0, j
-                    while k < n and s2[k].isdigit():
-                        x = x * 10 + int(s2[k])
-                        if (rest >= x and dfs(i, k + 1, 0, rest - x)) or (
-                            rest < x and dfs(i, k + 1, 1, x - rest)
-                        ):
-                            return True
-                        k += 1
-                    return False
-            else:
-                if i == m:
-                    return j == n and rest == 0
-                elif s1[i].isalpha():
-                    if rest == 0 and j != n and s2[j].isalpha():
-                        return (
-                            dfs(i + 1, j + 1, 0, 0) if s1[i] == s2[j] else False
-                        )
-                    else:
-                        return (
-                            dfs(i + 1, j, 1, rest - 1)
-                            if rest >= 1
-                            else dfs(i + 1, j, 0, 1)
-                        )
-                else:
-                    x, k = 0, i
-                    while k < m and s1[k].isdigit():
-                        x = x * 10 + int(s1[k])
-                        if (rest >= x and dfs(k + 1, j, 1, rest - x)) or (
-                            rest < x and dfs(k + 1, j, 0, x - rest)
-                        ):
-                            return True
-                        k += 1
-                    return False
+        @lru_cache(maxsize=None)
+        def dfs(i: int, j: int, d: int) -> bool:
+            if i == n and j == m:
+                return d == 0
 
-        ans = dfs(0, 0, 0, 0)
-        dfs.cache_clear()
-        return ans
+            def expand_a() -> bool:
+                num = 0
+                k = i
+                while k < n and k < i + 3 and s1[k].isdigit():
+                    num = num * 10 + int(s1[k])
+                    if dfs(k + 1, j, d + num):
+                        return True
+                    k += 1
+                return False
+
+            def expand_b() -> bool:
+                num = 0
+                k = j
+                while k < m and k < j + 3 and s2[k].isdigit():
+                    num = num * 10 + int(s2[k])
+                    if dfs(i, k + 1, d - num):
+                        return True
+                    k += 1
+                return False
+
+            if d == 0:
+                if i < n and s1[i].isdigit():
+                    return expand_a()
+                if j < m and s2[j].isdigit():
+                    return expand_b()
+                if i < n and j < m and s1[i] == s2[j]:
+                    return dfs(i + 1, j + 1, 0)
+                return False
+            if d > 0:
+                if j < m:
+                    if s2[j].isdigit():
+                        return expand_b()
+                    return dfs(i, j + 1, d - 1)
+                return False
+            if i < n:
+                if s1[i].isdigit():
+                    return expand_a()
+                return dfs(i + 1, j, d + 1)
+            return False
+
+        return dfs(0, 0, 0)
