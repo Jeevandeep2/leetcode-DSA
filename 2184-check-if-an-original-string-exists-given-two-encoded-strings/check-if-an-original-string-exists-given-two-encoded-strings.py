@@ -1,52 +1,22 @@
-from functools import lru_cache
-
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
-        n, m = len(s1), len(s2)
+        n1, n2 = len(s1), len(s2)
 
-        @lru_cache(maxsize=None)
-        def dfs(i: int, j: int, d: int) -> bool:
-            if i == n and j == m:
+        def numbers(s, i):  # every way to read a number from i
+            return [(k, int(s[i:k])) for k in range(i + 1, min(i + 3, len(s)) + 1) if s[i:k].isdigit()]
+
+        @cache
+        def solve(i, j, d):  # d > 0: s1 is ahead by d unknown letters, d < 0: s2 is
+            if i == n1 and j == n2:
                 return d == 0
-
-            def expand_a() -> bool:
-                num = 0
-                k = i
-                while k < n and k < i + 3 and s1[k].isdigit():
-                    num = num * 10 + int(s1[k])
-                    if dfs(k + 1, j, d + num):
-                        return True
-                    k += 1
-                return False
-
-            def expand_b() -> bool:
-                num = 0
-                k = j
-                while k < m and k < j + 3 and s2[k].isdigit():
-                    num = num * 10 + int(s2[k])
-                    if dfs(i, k + 1, d - num):
-                        return True
-                    k += 1
-                return False
-
-            if d == 0:
-                if i < n and s1[i].isdigit():
-                    return expand_a()
-                if j < m and s2[j].isdigit():
-                    return expand_b()
-                if i < n and j < m and s1[i] == s2[j]:
-                    return dfs(i + 1, j + 1, 0)
-                return False
+            if i < n1 and s1[i].isdigit():
+                return any(solve(k, j, d + v) for k, v in numbers(s1, i))
+            if j < n2 and s2[j].isdigit():
+                return any(solve(i, k, d - v) for k, v in numbers(s2, j))
+            if d < 0:
+                return i < n1 and solve(i + 1, j, d + 1)  # a letter of s1 fills an unknown of s2
             if d > 0:
-                if j < m:
-                    if s2[j].isdigit():
-                        return expand_b()
-                    return dfs(i, j + 1, d - 1)
-                return False
-            if i < n:
-                if s1[i].isdigit():
-                    return expand_a()
-                return dfs(i + 1, j, d + 1)
-            return False
+                return j < n2 and solve(i, j + 1, d - 1)
+            return i < n1 and j < n2 and s1[i] == s2[j] and solve(i + 1, j + 1, 0)  # two known letters meet
 
-        return dfs(0, 0, 0)
+        return solve(0, 0, 0)
