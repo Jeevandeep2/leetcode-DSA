@@ -112,6 +112,7 @@
 ## Math
 |  |
 | ------- |
+| [0319-bulb-switcher](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0319-bulb-switcher) |
 | [0453-minimum-moves-to-equal-array-elements](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0453-minimum-moves-to-equal-array-elements) |
 | [0462-minimum-moves-to-equal-array-elements-ii](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0462-minimum-moves-to-equal-array-elements-ii) |
 | [0836-rectangle-overlap](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0836-rectangle-overlap) |
@@ -486,4 +487,8 @@
 |  |
 | ------- |
 | [3500-minimum-cost-to-divide-array-into-subarrays](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/3500-minimum-cost-to-divide-array-into-subarrays) |
+## Brainteaser
+|  |
+| ------- |
+| [0319-bulb-switcher](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0319-bulb-switcher) |
 <!---LeetCode Topics End-->
