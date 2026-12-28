@@ -2,23 +2,17 @@ class Solution:
     def minLights(self, lights: list[int]) -> int:
         n = len(lights)
         diff = [0] * (n + 1)
-
         for i, v in enumerate(lights):
-            if v > 0:
+            if v:
                 diff[max(0, i - v)] += 1
                 diff[min(n, i + v + 1)] -= 1
-        diff[n] += 1
+        lit = list(accumulate(diff))
 
-        is_lit = 0
-        seg_len = 0
-        ans = 0
-        for d in diff:
-            is_lit += d
-
-            if is_lit > 0:
-                ans += (seg_len + 2) // 3
-                seg_len = 0
-            else:
-                seg_len += 1
-
+        ans = i = 0
+        while i < n:
+            if lit[i]:
+                i += 1
+            else:  # dark: a new bulb at i + 1 lights i, i + 1, i + 2
+                ans += 1
+                i += 3
         return ans
