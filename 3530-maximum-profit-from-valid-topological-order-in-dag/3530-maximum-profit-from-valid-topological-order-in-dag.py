@@ -1,32 +1,37 @@
 class Solution:
     def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
-        prerequisites = [0] * n
-
+        if not edges:
+            return sum((i + 1) * s for i, s in enumerate(sorted(score)))
+        order = sorted(range(n), key=score.__getitem__)
+        pos = [0] * n
+        for new, old in enumerate(order):
+            pos[old] = new
+        pre = [0] * n
         for u, v in edges:
-            prerequisites[v] |= 1 << u
-
-        dp = [-1] * (1 << n)
-        dp[0] = 0
-
-        for mask in range(1 << n):
-            if dp[mask] == -1:
-                continue
-
-            position = mask.bit_count() + 1
-
-            for node in range(n):
-                bit = 1 << node
-
-                if mask & bit:
+            pre[pos[v]] |= 1 << pos[u]
+        sc = [score[o] for o in order]
+        info = {1 << i: (pre[i], sc[i]) for i in range(n)}
+        bits = [(1 << i, pre[i], sc[i]) for i in range(n)]
+        full = (1 << n) - 1
+        cur = {0: 0}
+        for k in range(1, n + 1):
+            nxt = {}
+            get = nxt.get
+            for mask, val in cur.items():
+                low = (full ^ mask) & -(full ^ mask)
+                p, s = info[low]
+                if p & mask == p:
+                    nm = mask | low
+                    nv = val + s * k
+                    if get(nm, -1) < nv:
+                        nxt[nm] = nv
                     continue
-
-                if (mask & prerequisites[node]) != prerequisites[node]:
-                    continue
-
-                new_mask = mask | bit
-
-                new_profit = dp[mask] + position * score[node]
-
-                dp[new_mask] = max(dp[new_mask], new_profit)
-
-        return dp[(1 << n) - 1]
+                for b, p, s in bits:
+                    if mask & b or p & mask != p:
+                        continue
+                    nm = mask | b
+                    nv = val + s * k
+                    if get(nm, -1) < nv:
+                        nxt[nm] = nv
+            cur = nxt
+        return cur[full]
