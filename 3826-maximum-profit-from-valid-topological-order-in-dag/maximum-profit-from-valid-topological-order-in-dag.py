@@ -34,4 +34,5 @@ class Solution:
                     if get(nm, -1) < nv:
                         nxt[nm] = nv
             cur = nxt
+            
         return cur[full]
