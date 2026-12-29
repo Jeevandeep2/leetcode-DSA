@@ -1,23 +1,32 @@
 class Solution:
-    def maxProfit(
-        self, n: int, edges: List[List[int]], score: List[int]
-    ) -> int:
-        pre = [0] * n
-        for u, v in edges:
-            pre[v] |= 1 << u
+    def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
+        prerequisites = [0] * n
 
-        nodes = [(1 << v, pre[v], score[v]) for v in range(n)]
-        f = [-1] * (1 << n)
-        f[0] = 0
-        for s, profit in enumerate(f):
-            if profit == -1:
+        for u, v in edges:
+            prerequisites[v] |= 1 << u
+
+        dp = [-1] * (1 << n)
+        dp[0] = 0
+
+        for mask in range(1 << n):
+            if dp[mask] == -1:
                 continue
-            pos = s.bit_count() + 1
-            for bit, need, val in nodes:
-                if s & bit or s & need != need:
+
+            position = mask.bit_count() + 1
+
+            for node in range(n):
+                bit = 1 << node
+
+                if mask & bit:
                     continue
-                t = s | bit
-                candidate = profit + pos * val
-                if candidate > f[t]:
-                    f[t] = candidate
-        return f[-1]
+
+                if (mask & prerequisites[node]) != prerequisites[node]:
+                    continue
+
+                new_mask = mask | bit
+
+                new_profit = dp[mask] + position * score[node]
+
+                dp[new_mask] = max(dp[new_mask], new_profit)
+
+        return dp[(1 << n) - 1]
