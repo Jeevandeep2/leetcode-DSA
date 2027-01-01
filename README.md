@@ -281,6 +281,7 @@
 ## Binary Search
 |  |
 | ------- |
+| [0278-first-bad-version](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0278-first-bad-version) |
 | [1201-ugly-number-iii](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/1201-ugly-number-iii) |
 | [2089-find-target-indices-after-sorting-array](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2089-find-target-indices-after-sorting-array) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/2333-minimum-sum-of-squared-difference) |
@@ -516,4 +517,8 @@
 |  |
 | ------- |
 | [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
+## Interactive
+|  |
+| ------- |
+| [0278-first-bad-version](https://github.com/Jeevandeep2/leetcode-DSA/tree/master/0278-first-bad-version) |
 <!---LeetCode Topics End-->
