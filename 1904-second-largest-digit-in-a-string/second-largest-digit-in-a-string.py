@@ -3,11 +3,10 @@ class Solution:
         first = second = -1
         for c in s:
             if c.isdigit():
-                num = int(c)
-                if num > first:
+                d = int(c)
+                if d > first:
                     second = first
-                    first = num
-                elif second < num < first:
-                    second = num
+                    first = d
+                elif d < first and d > second:
+                    second = d
         return second
-       
