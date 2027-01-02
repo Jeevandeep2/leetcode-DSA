@@ -1,12 +1,13 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
-        first = second = -1
+        seen = [False] * 10
         for c in s:
             if c.isdigit():
-                d = int(c)
-                if d > first:
-                    second = first
-                    first = d
-                elif d < first and d > second:
-                    second = d
-        return second
+                seen[ord(c) - 48] = True
+        found = False
+        for d in range(9, -1, -1):
+            if seen[d]:
+                if found:
+                    return d
+                found = True
+        return -1
